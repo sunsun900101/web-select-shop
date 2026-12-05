@@ -75,16 +75,13 @@ $RECYCLE.BIN/
 # ==========================================
 # IDE / Editor（編輯器設定）
 # ==========================================
+
 .idea/
+.vscode/
+
 *.swp
 *.swo
 *~
-
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/launch.json
-!.vscode/tasks.json
 
 
 # ==========================================
