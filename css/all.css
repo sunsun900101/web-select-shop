@@ -13620,10 +13620,10 @@ nav .nav-item span:hover::after {
      object-fit: cover;
 }
 
-.select-content {
+.select-card-content {
   text-align: center;
 }
-.select-content H3 {
+.select-card-content H3 {
   font-size: 1rem;
   margin-bottom: 0;
 }
