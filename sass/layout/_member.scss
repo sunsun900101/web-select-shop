@@ -1,8 +1,17 @@
+
+// ==================================
+// MEMBER SECTION
+// ==================================
+
 .member-section {
     padding-block: 7.5rem;
 
     display: flex;
     gap: 2rem;
+
+    // ==================================
+    // MEMBER MENU
+    // ==================================
 
     .member-menu {
         display: flex;
@@ -39,8 +48,10 @@
             }
         }
 
+        // SIGN OUT
         .signout-btn {
             width: fit-content;
+
             padding: 0;
             border: 0;
             background: transparent;
@@ -55,21 +66,29 @@
             &:hover {
                 color: var(--color-text-hover);
             }
+
+            &[hidden] {
+                display: none !important;
+            }
         }
     }
+
+
+    // ==================================
+    // MEMBER CONTENT
+    // ==================================
 
     .member-content {
         flex: 1;
         min-width: 0;
 
-        h3{
+        h3 {
             margin-bottom: 1rem;
         }
 
-        p{
+        p {
             margin-bottom: .5rem;
         }
-
 
         .member-account,
         .member-favorite,
@@ -77,8 +96,51 @@
             padding: 5rem 1rem;
             border-top: 1px solid var(--color-border);
         }
+
+
+        // ==================================
+        // ACCOUNT PROFILE
+        // ==================================
+
+        .account-profile {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .account-avatar {
+            width: 72px;
+            height: 72px;
+
+            border-radius: 50%;
+            object-fit: cover;
+
+            flex-shrink: 0;
+
+            &[hidden] {
+                display: none !important;
+            }
+        }
+
+        .account-info {
+            flex: 1;
+            min-width: 0;
+
+            p {
+                margin-bottom: .5rem;
+                overflow-wrap: anywhere;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
     }
+
 }
+
+
 
 // ==================================
 // FAVORITES LIST
@@ -144,7 +206,6 @@
         font-size: .875rem;
     }
 
-    // 隱藏狀態
     .favorite-list[hidden],
     .favorite-empty[hidden] {
         display: none !important;
@@ -153,16 +214,259 @@
 }
 
 
+
 // ==================================
-// FAVORITES RWD
+// CART
+// ==================================
+
+.member-cart {
+
+    // CART LIST
+    .cart-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+
+    // CART ITEM
+    .cart-item {
+        display: grid;
+        grid-template-columns:
+            clamp(80px, 12vw, 130px)
+            minmax(0, 1fr)
+            auto;
+
+        align-items: start;
+        gap: 1rem;
+
+        min-width: 0;
+        padding-bottom: 1.5rem;
+
+        border-bottom: 1px solid var(--color-border);
+    }
+
+
+    // PRODUCT IMAGE
+    .cart-item-img {
+        display: block;
+
+        width: 100%;
+        aspect-ratio: 1 / 1;
+
+        object-fit: cover;
+    }
+
+
+    // PRODUCT INFO
+    .cart-item-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .5rem;
+
+        min-width: 0;
+    }
+
+    .cart-item-name {
+        margin: 0;
+
+        font-family: $font-serif;
+        font-size: clamp(.85rem, 1.5vw, 1rem);
+        font-weight: 400;
+
+        overflow-wrap: anywhere;
+    }
+
+    .cart-item-price {
+        margin: 0;
+
+        color: var(--color-text-secondary);
+        font-size: .875rem;
+    }
+
+
+    // QUANTITY CONTROL
+    .cart-quantity {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+
+        margin-top: .5rem;
+    }
+
+    .cart-quantity-value {
+        min-width: 1.25rem;
+
+        font-size: .875rem;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+
+
+    // CART ACTION BUTTONS
+    .cart-action-btn {
+        width: 28px;
+        height: 28px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 0;
+
+        border: 1px solid var(--color-border-link);
+        background: transparent;
+
+        color: var(--color-text-primary);
+        font-size: .8rem;
+
+        cursor: pointer;
+        transition: color .3s ease, background-color .3s ease, border-color .3s ease;
+
+        &:hover:not(:disabled) {
+            color: var(--color-text-hover);
+            border-color: var(--color-border);
+        }
+
+        &:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        &:focus-visible {
+            outline: 1px solid var(--color-border);
+            outline-offset: 3px;
+        }
+    }
+
+
+    // ITEM SUBTOTAL
+    .cart-item-subtotal {
+        margin: .5rem 0 0;
+
+        font-size: .875rem;
+        color: var(--color-text-primary);
+        font-variant-numeric: tabular-nums;
+    }
+
+
+    // REMOVE BUTTON
+    .cart-remove-btn {
+        border: 0;
+
+        font-size: 1rem;
+
+        &:hover:not(:disabled) {
+            color: #9b554d;
+            border-color: transparent;
+        }
+    }
+
+
+    // EMPTY STATE
+    .cart-empty {
+        color: var(--color-text-secondary);
+        font-size: .875rem;
+    }
+
+
+    // CART SUMMARY
+    .cart-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+
+        border-top: 1px solid var(--color-border);
+
+        font-family: $font-serif;
+        color: var(--color-text-primary);
+
+        strong {
+            font-size: 1.1rem;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+
+    // HIDDEN
+    .cart-list[hidden],
+    .cart-empty[hidden] {
+        display: none !important;
+    }
+
+}
+
+
+
+// ==================================
+// MEMBER RWD
+// ==================================
+
+@media (max-width: 991.98px) {
+
+    .member-section {
+
+        .member-menu {
+            min-width: 0;
+        }
+
+    }
+
+}
+
+
+
+// ==================================
+// TABLET / MOBILE RWD
 // ==================================
 
 @media (max-width: 767.98px) {
 
+    .member-section {
+        padding-block: 5rem;
+    }
+
+
+    // FAVORITES
     .member-favorite {
 
         .favorite-list {
             grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    // CART
+    .member-cart {
+
+        .cart-item {
+            grid-template-columns: 76px minmax(0, 1fr) auto;
+            gap: .75rem;
+        }
+
+        .cart-item-name {
+            font-size: .85rem;
+        }
+
+        .cart-item-price,
+        .cart-item-subtotal {
+            font-size: .8rem;
+        }
+
+        .cart-quantity {
+            gap: .5rem;
+        }
+
+        .cart-action-btn {
+            width: 26px;
+            height: 26px;
         }
 
     }
