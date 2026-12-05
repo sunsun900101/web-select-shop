@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+
+    <title>Select Shop</title>
+
+    <!-- icon -->
+    <link rel="icon" href="images/favicon-light.svg">
+
+    <!-- Google Font Noto Snas / Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+TC:wght@200..900&display=swap" 
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap font icon 1.13.2 -->
+    <link 
+        rel="stylesheet" 
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Css Style -->
+    <link rel="stylesheet" href="css/all.css">
+
+
+</head>
+<body>
+    
+
+    <header>
+        <!-- NAVBAR -->
+        <div data-include="components/navbar.html"></div>
+    </header>
+
+
+<section class="member">
+    <div class="container member-section flex-column flex-lg-row">
+
+        <!-- MEMBER MENU -->
+        <div class="member-menu" role="tablist" aria-label="Member Menu">
+
+            <button
+                type="button"
+                class="member-tab active"
+                id="account-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#member-account"
+                role="tab"
+                aria-controls="member-account"
+                aria-selected="true"
+            >
+                [ Account ]
+            </button>
+
+            <button
+                type="button"
+                class="member-tab"
+                id="favorite-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#member-favorite"
+                role="tab"
+                aria-controls="member-favorite"
+                aria-selected="false"
+            >
+                [ Favorites ]
+            </button>
+
+            <button
+                type="button"
+                class="member-tab"
+                id="cart-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#member-cart"
+                role="tab"
+                aria-controls="member-cart"
+                aria-selected="false"
+            >
+                [ Cart ]
+            </button>
+
+            <button
+                type="button"
+                class="signout-btn">
+                - Sign out
+            </button>
+
+        </div>
+
+
+        <!-- MEMBER CONTENT -->
+        <div class="member-content">
+
+            <h2>Member Access｜會員專區</h2>
+
+            <div class="tab-content">
+
+                <!-- ACCOUNT -->
+                <div
+                    class="tab-pane fade show active member-account"
+                    id="member-account"
+                    role="tabpanel"
+                    aria-labelledby="account-tab"
+                    tabindex="0"
+                >
+                    <h3>[ Account ]</h3>
+
+                    <div class="account-profile">
+
+                        <p>
+                            Name:
+                            <span id="member-name">Guest Member</span>
+                        </p>
+
+                        <p>
+                            Email:
+                            <span id="member-email">example@gmail.com</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FAVORITES -->
+                <div
+                    class="tab-pane fade member-favorite"
+                    id="member-favorite"
+                    role="tabpanel"
+                    aria-labelledby="favorite-tab"
+                    tabindex="0"
+                >
+                    <h3>[ Favorites ]</h3>
+
+                    <!-- FAVORITE PRODUCTS -->
+                    <div
+                        id="favorite-list"
+                        class="favorite-list"
+                        aria-live="polite"
+                        hidden
+                    >
+                    </div>
+
+                    <!-- EMPTY STATE -->
+                    <p
+                        id="favorite-empty"
+                        class="favorite-empty"
+                    >
+                        You haven't saved any items yet.
+                    </p>
+
+                </div>
+
+
+                <!-- CART -->
+                <div
+                    class="tab-pane fade member-cart"
+                    id="member-cart"
+                    role="tabpanel"
+                    aria-labelledby="cart-tab"
+                    tabindex="0"
+                >
+                    <h3>[ Cart ]</h3>
+
+                    <p>Total:</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+    
+    <!-- FOOTER -->
+    <div data-include="components/footer.html"></div>
+
+    <!-- MEMBER MODAL -->
+    <div data-include="components/member-modal.html"></div>
+
+
+
+
+    
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js"></script>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Supabase Client -->
+    <script src="js/supabaseClient.js"></script>
+
+    <!-- My Script -->
+    <script src="js/script.js"></script>
+
+    <!-- Include Components -->
+    <script src="js/include.js"></script>
+
+    <!-- Member -->
+    <script src="js/member.js"></script>
+
+    <!-- Favorites -->
+    <script src="js/favorites.js"></script>
+</body>
+</html>

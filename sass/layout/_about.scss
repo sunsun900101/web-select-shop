@@ -1,0 +1,118 @@
+.about-section{
+    padding-block: 10rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+
+    .container{
+        display: flex;
+        flex-direction: column;
+        gap: 8rem;
+    }
+}
+
+
+
+.about-title{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+
+    p{
+        color: var(--color-text-secondary);
+    }
+}
+
+.about-text{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    p{
+        text-indent: 2em;
+        color: var(--color-text-secondary);
+    }
+}
+
+.about-button{
+    a{
+        text-decoration: none;
+
+        position: relative;
+
+        &::after{
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 1px;
+            left: 0;
+            bottom: -.25rem;
+            background-color: var(--color-border-link);
+            transform-origin: center;
+            transform: scaleX(0);
+            transition: transform .5s ease;
+
+        }
+
+        &:hover::after{
+            transform: scaleX(1);
+        }
+    }
+}
+
+
+.about-images{
+    position: relative;
+
+    img{
+        display: block;
+        max-width: 100%;
+        box-shadow: 2px 4px 8px var(--color-shadow);
+
+        transition: 
+            transform .3s ease,
+            box-shadow .3s ease;
+        
+        &:hover{
+            transform: translateY(-8px);
+            box-shadow: 2px 4px 8px var(--color-shadow-hover);
+        }
+    }
+
+    .about-image-1{
+        width: auto;
+        height: 350px;
+
+        
+    }
+    .about-image-2{
+        width: 150px;
+        height: 150px;
+
+        position: absolute;
+        left: -45%;
+        bottom: -20%;
+    }
+}
+
+.about-section{
+    position: relative;
+
+    &.is-visible .deco-line{
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.deco-line{
+    width: 50%;
+    height: auto;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.5s ease-in-out;
+}

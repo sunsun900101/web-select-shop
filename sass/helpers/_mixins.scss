@@ -1,0 +1,27 @@
+// Noise background
+
+@mixin noise-overlay(
+    $opacity: .35,
+    $size: 100px,
+    $image: "../images/noise.svg"
+){
+    position: relative;
+    isolation: isolate;
+
+    &::before{
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background-image: url(#{$image});
+        background-repeat: repeat;
+        background-size: $size $size;
+
+        filter: grayscale(100%);
+        opacity: $opacity;
+
+        pointer-events: none;
+        z-index: -1;
+    }
+}
+    

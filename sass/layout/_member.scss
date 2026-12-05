@@ -1,0 +1,170 @@
+.member-section {
+    padding-block: 7.5rem;
+
+    display: flex;
+    gap: 2rem;
+
+    .member-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+
+        min-width: 300px;
+        height: 100%;
+        padding: 1rem;
+
+        .member-tab {
+            width: fit-content;
+
+            padding: 0;
+            border: 0;
+            background: transparent;
+
+            font-family: $font-serif;
+            color: var(--color-text-secondary);
+            text-align: left;
+            cursor: pointer;
+
+            transition: color .3s ease;
+
+            &:hover {
+                color: var(--color-text-hover);
+            }
+
+            &.active {
+                color: var(--color-text-primary);
+                text-decoration: underline;
+                text-decoration-color: var(--color-border-link);
+                text-underline-offset: .4rem;
+            }
+        }
+
+        .signout-btn {
+            width: fit-content;
+            padding: 0;
+            border: 0;
+            background: transparent;
+
+            font-family: $font-serif;
+            color: var(--color-text-secondary);
+            text-align: left;
+
+            cursor: pointer;
+            transition: color .3s ease;
+
+            &:hover {
+                color: var(--color-text-hover);
+            }
+        }
+    }
+
+    .member-content {
+        flex: 1;
+        min-width: 0;
+
+        h3{
+            margin-bottom: 1rem;
+        }
+
+        p{
+            margin-bottom: .5rem;
+        }
+
+
+        .member-account,
+        .member-favorite,
+        .member-cart {
+            padding: 5rem 1rem;
+            border-top: 1px solid var(--color-border);
+        }
+    }
+}
+
+// ==================================
+// FAVORITES LIST
+// ==================================
+
+.member-favorite {
+
+    .favorite-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+    .favorite-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+
+        min-width: 0;
+        padding-bottom: 1rem;
+
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .favorite-card-img {
+        width: clamp(80px, 12vw, 130px);
+        aspect-ratio: 1 / 1;
+
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    .favorite-card-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .favorite-card-name {
+        font-size: clamp(.8rem, 1.5vw, 1rem);
+        margin-bottom: .5rem;
+    }
+
+    .favorite-card-price {
+        font-size: .875rem;
+        margin-bottom: 0;
+    }
+
+    .favorite-btn {
+        flex-shrink: 0;
+
+        padding: 0;
+        border: 0;
+        background: transparent;
+
+        color: var(--color-text-primary);
+        font-size: 1.25rem;
+
+        cursor: pointer;
+    }
+
+    .favorite-empty {
+        color: var(--color-text-secondary);
+        font-size: .875rem;
+    }
+
+    // 隱藏狀態
+    .favorite-list[hidden],
+    .favorite-empty[hidden] {
+        display: none !important;
+    }
+
+}
+
+
+// ==================================
+// FAVORITES RWD
+// ==================================
+
+@media (max-width: 767.98px) {
+
+    .member-favorite {
+
+        .favorite-list {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+}

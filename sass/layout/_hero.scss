@@ -1,0 +1,55 @@
+.hero {
+
+    .banner {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1128 / 660;
+    }
+
+    // SVG 
+    .banner-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    // Swiper 
+    .mySwiper {
+        position: absolute;
+        left: 35.75%;
+        top: 25.95%;
+
+        width: 27.85%;
+        aspect-ratio: 1 / 1;
+
+        z-index: 2;
+        overflow: hidden;
+    }
+
+    .swiper-slide {
+        height: 100%;
+    }
+
+    .swiper-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        -webkit-mask-image: 
+            radial-gradient( rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
+        mask-image: 
+            radial-gradient( rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .swiper-pagination-bullet{
+        box-shadow: 2px 2px 4px var(--color-shadow);
+    }
+    --swiper-pagination-color: var(--color-surface-secondary);
+    --swiper-pagination-bullet-opacity: .6;
+    --swiper-pagination-bullet-inactive-color: var(--color-surface-default);
+    --swiper-pagination-bullet-inactive-opacity: .3;
+}

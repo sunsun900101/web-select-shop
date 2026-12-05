@@ -1,0 +1,124 @@
+.life{
+    padding-block: 10rem;
+    
+    .container{
+        display: flex;
+        flex-direction: column;
+        gap: 8rem;
+    }
+
+    .life-title{
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        text-align: center;
+
+        h2{
+            margin-bottom: 0;
+        }
+
+        p{
+            margin-bottom: 0;
+            color: var(--color-text-secondary);
+        }
+    }
+
+    article{
+        min-height: 500px;
+        background-color: var(--color-surface-primary);
+        
+    }
+
+    .life-image{
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+ 
+        .life-img-1{
+            display: block;
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .life-img-2{
+            display: block;
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: bottom;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .life-image{
+            aspect-ratio: auto;
+            height: 100%;
+        }
+        
+    }
+        
+
+    .life-content{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+
+        background-color: var(--color-surface-default);
+        @include noise-overlay;
+        padding: 2rem;
+
+        .life-text{
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            margin-bottom: 1rem;
+
+            h3{
+                font-weight: 900;
+                font-size: 3.75rem;
+                line-height: 1;
+                margin-bottom: 0;
+            }
+
+            p{
+                line-height: 2;
+                text-indent: 2em;
+                color: var(--color-text-secondary);
+            }
+        }
+
+        .life-button{
+            margin-top: auto;
+
+           a{
+                text-decoration: none;
+
+                position: relative;
+
+                &::after{
+                    position: absolute;
+                    content: "";
+                    width: 100%;
+                    height: 1px;
+                    left: 0;
+                    bottom: -.25rem;
+                    background-color: var(--color-border-link);
+                    transform-origin: center;
+                    transform: scaleX(0);
+                    transition: transform .5s ease;
+
+                }
+
+                &:hover::after{
+                    transform: scaleX(1);
+                }
+            }
+        }
+    }
+
+    
+}

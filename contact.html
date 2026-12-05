@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+
+    <title>Select Shop</title>
+
+    <!-- icon -->
+    <link rel="icon" href="images/favicon-light.svg">
+
+    <!-- Google Font Noto Snas / Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+TC:wght@200..900&display=swap" 
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap font icon 1.13.2 -->
+    <link 
+        rel="stylesheet" 
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Css Style -->
+    <link rel="stylesheet" href="css/all.css">
+
+
+</head>
+<body>
+    
+
+    <header>
+        <!-- NAVBAR -->
+        <div data-include="components/navbar.html"></div>
+    </header>
+
+    <main>
+        <section class="contact-section container">
+            <div class="contact-text">
+                <div class="contact-title">
+                    <h2>Contact Us </h2>
+                    <img 
+                        src="images/decopoint-brush-draw.svg" alt=""
+                        class="contact-decopoint"
+                        aria-hidden="true">
+                </div>
+                
+                <p>有任何疑問或諮詢，請填寫下方表單與我們聯繫。</p>
+            </div>
+
+            
+            <div class="contact-form">
+
+                <form
+                    id="contact-form"
+                    action="https://script.google.com/macros/s/AKfycbzRdtZrhxRK8QIUGRFNkzqzodp9sNQGnJxoCVyCDPAk6xhxA3fknijxsaGRLGX-sXup/exec"
+                    method="POST"
+                    target="contact-response-frame"
+                >
+
+                    <!-- NAME -->
+                    <div class="form-list">
+
+                        <label
+                            for="form-name"
+                            class="form-label"
+                        >
+                            您的姓名
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="form-name"
+                            name="name"
+                            autocomplete="name"
+                            maxlength="80"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PHONE -->
+                    <div class="form-list">
+
+                        <label
+                            for="form-phone"
+                            class="form-label"
+                        >
+                            您的電話
+                        </label>
+
+                        <input
+                            type="tel"
+                            class="form-control"
+                            id="form-phone"
+                            name="phone"
+                            autocomplete="tel"
+                            maxlength="30"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="form-list">
+
+                        <label
+                            for="form-mail"
+                            class="form-label"
+                        >
+                            電子郵件
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="form-mail"
+                            name="email"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+                    <div class="form-list">
+
+                        <label
+                            for="form-textarea"
+                            class="form-label"
+                        >
+                            留言內容
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="form-textarea"
+                            name="message"
+                            rows="10"
+                            maxlength="3000"
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- REQUEST ID -->
+                    <input
+                        type="hidden"
+                        name="requestId"
+                        id="form-request-id"
+                    >
+
+
+                    <!-- PARENT ORIGIN -->
+                    <input
+                        type="hidden"
+                        name="parentOrigin"
+                        id="form-parent-origin"
+                    >
+
+
+                    <!-- HONEYPOT -->
+                    <div
+                        aria-hidden="true"
+                        style="
+                            position: absolute !important;
+                            left: -10000px !important;
+                            top: auto !important;
+                            width: 1px !important;
+                            height: 1px !important;
+                            overflow: hidden !important;
+                        "
+                    >
+
+                        <label for="contact-website">
+                            Leave this field empty
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contact-website"
+                            name="website"
+                            tabindex="-1"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+                    <div class="form-list">
+
+                        <button
+                            class="btn form-button"
+                            type="submit"
+                        >
+                            確認送出
+                        </button>
+
+                    </div>
+
+
+                    <!-- RESPONSE MESSAGE -->
+                    <p
+                        id="form-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+
+                <!-- HIDDEN RESPONSE IFRAME -->
+                <iframe
+                    id="contact-response-frame"
+                    name="contact-response-frame"
+                    title="Contact Form Response"
+                    hidden
+                ></iframe>
+
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+<div data-include="components/footer.html"></div>
+
+<!-- MEMBER MODAL -->
+<div data-include="components/member-modal.html"></div>
+
+
+
+
+    
+
+    <!-- Bootstrap Js 5.3.8-->
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+        crossorigin="anonymous">
+    </script>
+
+    <!-- jQuery 4.0.0 -->
+    <script 
+        src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js">
+    </script>
+
+    <!-- my script -->
+    <script src="js/script.js"></script>
+    
+    <!-- Contact form script -->
+     <script src="js/contact-form.js"></script>
+
+     <!-- include -->
+     <script src="js/include.js"></script>
+</body>
+</html>

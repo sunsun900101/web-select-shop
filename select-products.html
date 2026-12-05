@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+
+    <title>Select Shop</title>
+
+    <!-- icon -->
+    <link rel="icon" href="images/favicon-light.svg">
+
+    <!-- Google Font Noto Sans / Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+TC:wght@200..900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/all.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div data-include="components/navbar.html"></div>
+    </header>
+
+
+    <!-- MAIN -->
+    <main>
+
+        <section class="select-products-section">
+
+            <div class="container">
+
+                <!-- SELECT BANNER -->
+                <div class="select-banner">
+                    <img
+                        src="images/select-product/select-product-banner.jpg"
+                        alt=""
+                    >
+                </div>
+
+
+                <!-- SELECT CONTENT -->
+                <div class="select-content">
+
+
+                    <!-- PRODUCT CATEGORY TABS -->
+                    <div class="select-menu">
+
+                        <div
+                            class="nav select-tab-list"
+                            id="productCategoryTabs"
+                            role="tablist"
+                            aria-orientation="vertical"
+                        >
+
+                            <!-- NEW ARRIVALS -->
+                            <button
+                                type="button"
+                                class="nav-link select-tab active"
+                                id="newarrivals-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#newarrivals-pane"
+                                role="tab"
+                                aria-controls="newarrivals-pane"
+                                aria-selected="true"
+                            >
+                                [ NEW ARRIVALS ]
+                            </button>
+
+
+                            <!-- ALL -->
+                            <button
+                                type="button"
+                                class="nav-link select-tab"
+                                id="all-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#all-pane"
+                                role="tab"
+                                aria-controls="all-pane"
+                                aria-selected="false"
+                            >
+                                [ ALL ]
+                            </button>
+
+
+                            <!-- DISABLED CATEGORY -->
+                            <button
+                                type="button"
+                                class="nav-link select-tab"
+                                disabled
+                                aria-disabled="true"
+                            >
+                                [ 12/12 SALE SOON ... ]
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRODUCT TAB CONTENT -->
+                    <div
+                        class="tab-content select-product"
+                        id="productCategoryContent"
+                    >
+
+
+                        <!-- ================================== -->
+                        <!-- NEW ARRIVALS -->
+                        <!-- ================================== -->
+
+                        <div
+                            class="tab-pane fade show active"
+                            id="newarrivals-pane"
+                            role="tabpanel"
+                            aria-labelledby="newarrivals-tab"
+                            tabindex="0"
+                        >
+
+                            <div class="row row-cols-2 select-product-list g-5">
+
+
+                                <!-- PRODUCT 01 -->
+                                <div class="col">
+                                    <div class="select-product-item">
+
+                                        <img
+                                            src="images/select-product/select-product-img-1.png"
+                                            alt=""
+                                            class="select-product-img"
+                                        >
+
+                                        <img
+                                            src="images/select-product/select-product-New icon.svg"
+                                            alt=""
+                                            class="select-product-newicon"
+                                        >
+
+                                        <div class="product-title">
+
+                                            <h3>#01 Fragrance</h3>
+
+                                            <button
+                                                type="button"
+                                                class="favorite-btn"
+                                                data-product-id="fragrance-01"
+                                                data-product-name="#01 Fragrance"
+                                                data-product-price="3880"
+                                                data-product-image="images/select-product/select-product-img-1.png"
+                                                aria-label="加入收藏：#01 Fragrance"
+                                                aria-pressed="false"
+                                            >
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
+
+                                        </div>
+
+                                        <p>¥ 3,880</p>
+
+                                    </div>
+                                </div>
+
+
+                                <!-- PRODUCT 02 -->
+                                <div class="col">
+                                    <div class="select-product-item">
+
+                                        <img
+                                            src="images/select-product/select-product-img-2.png"
+                                            alt=""
+                                            class="select-product-img"
+                                        >
+
+                                        <img
+                                            src="images/select-product/select-product-New icon.svg"
+                                            alt=""
+                                            class="select-product-newicon"
+                                        >
+
+                                        <div class="product-title">
+
+                                            <h3>#02 Fragrance</h3>
+
+                                            <button
+                                                type="button"
+                                                class="favorite-btn"
+                                                data-product-id="fragrance-02"
+                                                data-product-name="#02 Fragrance"
+                                                data-product-price="3680"
+                                                data-product-image="images/select-product/select-product-img-2.png"
+                                                aria-label="加入收藏：#02 Fragrance"
+                                                aria-pressed="false"
+                                            >
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
+
+                                        </div>
+
+                                        <p>¥ 3,680</p>
+
+                                    </div>
+                                </div>
+
+
+                                <!-- PRODUCT 03 -->
+                                <div class="col">
+                                    <div class="select-product-item">
+
+                                        <img
+                                            src="images/select-product/select-product-img-3.png"
+                                            alt=""
+                                            class="select-product-img"
+                                        >
+
+                                        <img
+                                            src="images/select-product/select-product-New icon.svg"
+                                            alt=""
+                                            class="select-product-newicon"
+                                        >
+
+                                        <div class="product-title">
+
+                                            <h3>#03 Fragrance</h3>
+
+                                            <button
+                                                type="button"
+                                                class="favorite-btn"
+                                                data-product-id="fragrance-03"
+                                                data-product-name="#03 Fragrance"
+                                                data-product-price="4980"
+                                                data-product-image="images/select-product/select-product-img-3.png"
+                                                aria-label="加入收藏：#03 Fragrance"
+                                                aria-pressed="false"
+                                            >
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
+
+                                        </div>
+
+                                        <p>¥ 4,980</p>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ================================== -->
+                        <!-- ALL PRODUCTS -->
+                        <!-- ================================== -->
+
+                        <div
+                            class="tab-pane fade"
+                            id="all-pane"
+                            role="tabpanel"
+                            aria-labelledby="all-tab"
+                            tabindex="0"
+                        >
+
+                            <div class="row row-cols-2 select-product-list g-5">
+
+
+                                <!-- PRODUCT 01 -->
+                                <div class="col">
+                                    <div class="select-product-item">
+
+                                        <img
+                                            src="images/select-product/select-product-img-1.png"
+                                            alt=""
+                                            class="select-product-img"
+                                        >
+
+                                        <img
+                                            src="images/select-product/select-product-New icon.svg"
+                                            alt=""
+                                            class="select-product-newicon"
+                                        >
+
+                                        <div class="product-title">
+
+                                            <h3>#01 Fragrance</h3>
+
+                                            <button
+                                                type="button"
+                                                class="favorite-btn"
+                                                data-product-id="fragrance-01"
+                                                data-product-name="#01 Fragrance"
+                                                data-product-price="3880"
+                                                data-product-image="images/select-product/select-product-img-1.png"
+                                                aria-label="加入收藏：#01 Fragrance"
+                                                aria-pressed="false"
+                                            >
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
+
+                                        </div>
+
+                                        <p>¥ 3,880</p>
+
+                                    </div>
+                                </div>
+
+
+                                <!-- PRODUCT 02 -->
+                                <div class="col">
+                                    <div class="select-product-item">
+
+                                        <img
+                                            src="images/select-product/select-product-img-2.png"
+                                            alt=""
+                                            class="select-product-img"
+                                        >
+
+                                        <img
+                                            src="images/select-product/select-product-New icon.svg"
+                                            alt=""
+                                            class="select-product-newicon"
+                                        >
+
+                                        <div class="product-title">
+
+                                            <h3>#02 Fragrance</h3>
+
+                                            <button
+                                                type="button"
+                                                class="favorite-btn"
+                                                data-product-id="fragrance-02"
+                                                data-product-name="#02 Fragrance"
+                                                data-product-price="3680"
+                                                data-product-image="images/select-product/select-product-img-2.png"
+                                                aria-label="加入收藏：#02 Fragrance"
+                                                aria-pressed="false"
+                                            >
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
+
+                                        </div>
+
+                                        <p>¥ 3,680</p>
+
+                                    </div>
+                                </div>
+
+
+                                <!-- PRODUCT 03 -->
+                                <div class="col">
+                                    <div class="select-product-item">
+
+                                        <img
+                                            src="images/select-product/select-product-img-3.png"
+                                            alt=""
+                                            class="select-product-img"
+                                        >
+
+                                        <img
+                                            src="images/select-product/select-product-New icon.svg"
+                                            alt=""
+                                            class="select-product-newicon"
+                                        >
+
+                                        <div class="product-title">
+
+                                            <h3>#03 Fragrance</h3>
+
+                                            <button
+                                                type="button"
+                                                class="favorite-btn"
+                                                data-product-id="fragrance-03"
+                                                data-product-name="#03 Fragrance"
+                                                data-product-price="4980"
+                                                data-product-image="images/select-product/select-product-img-3.png"
+                                                aria-label="加入收藏：#03 Fragrance"
+                                                aria-pressed="false"
+                                            >
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
+
+                                        </div>
+
+                                        <p>¥ 4,980</p>
+
+                                    </div>
+                                </div>
+
+
+                                <!-- PRODUCT 04 -->
+                                <div class="col">
+                                    <div class="select-product-item">
+
+                                        <img
+                                            src="images/select-product/select-product-img-4.png"
+                                            alt=""
+                                            class="select-product-img"
+                                        >
+
+                                        <div class="product-title">
+
+                                            <h3>#04 Fragrance</h3>
+
+                                            <button
+                                                type="button"
+                                                class="favorite-btn"
+                                                data-product-id="fragrance-04"
+                                                data-product-name="#04 Fragrance"
+                                                data-product-price="2580"
+                                                data-product-image="images/select-product/select-product-img-4.png"
+                                                aria-label="加入收藏：#04 Fragrance"
+                                                aria-pressed="false"
+                                            >
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
+
+                                        </div>
+
+                                        <p>¥ 2,580</p>
+
+                                    </div>
+                                </div>
+
+
+                                <!-- PRODUCT 05 -->
+                                <div class="col">
+                                    <div class="select-product-item">
+
+                                        <img
+                                            src="images/select-product/select-product-img-5.png"
+                                            alt=""
+                                            class="select-product-img"
+                                        >
+
+                                        <div class="product-title">
+
+                                            <h3>#05 Fragrance</h3>
+
+                                            <button
+                                                type="button"
+                                                class="favorite-btn"
+                                                data-product-id="fragrance-05"
+                                                data-product-name="#05 Fragrance"
+                                                data-product-price="3880"
+                                                data-product-image="images/select-product/select-product-img-5.png"
+                                                aria-label="加入收藏：#05 Fragrance"
+                                                aria-pressed="false"
+                                            >
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
+
+                                        </div>
+
+                                        <p>¥ 3,880</p>
+
+                                    </div>
+                                </div>
+
+
+                                <!-- PRODUCT 06 -->
+                                <div class="col">
+                                    <div class="select-product-item">
+
+                                        <img
+                                            src="images/select-product/select-product-img-6.png"
+                                            alt=""
+                                            class="select-product-img"
+                                        >
+
+                                        <div class="product-title">
+
+                                            <h3>#06 Fragrance</h3>
+
+                                            <button
+                                                type="button"
+                                                class="favorite-btn"
+                                                data-product-id="fragrance-06"
+                                                data-product-name="#06 Fragrance"
+                                                data-product-price="3980"
+                                                data-product-image="images/select-product/select-product-img-6.png"
+                                                aria-label="加入收藏：#06 Fragrance"
+                                                aria-pressed="false"
+                                            >
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
+
+                                        </div>
+
+                                        <p>¥ 3,980</p>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <div data-include="components/footer.html"></div>
+
+
+    <!-- MEMBER MODAL -->
+    <div data-include="components/member-modal.html"></div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js"></script>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Supabase Client -->
+    <script src="js/supabaseClient.js"></script>
+
+    <!-- My Script -->
+    <script src="js/script.js"></script>
+
+    <!-- Include Components -->
+    <script src="js/include.js"></script>
+
+    <!-- Member -->
+    <script src="js/member.js"></script>
+
+    <!-- Favorites -->
+    <script src="js/favorites.js"></script>
+
+</body>
+</html>

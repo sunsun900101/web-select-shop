@@ -1,0 +1,145 @@
+// ==================================
+// MEMBER TRIGGER
+// ==================================
+
+.navbar .member-trigger {
+    border: 0;
+    background: transparent;
+    font-family: $font-serif;
+}
+
+
+// ==================================
+// MEMBER MODAL
+// ==================================
+
+.member-modal {
+
+    .modal-dialog {
+        max-width: 760px;
+    }
+
+    .modal-content {
+        border: 0;
+        border-radius: 4px;
+        overflow: hidden;
+        background-color: var(--color-surface-primary);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+    }
+
+    // LEFT IMAGE
+    &-image {
+        position: relative;
+        min-height: 360px;
+        border-right: 1px solid var(--color-border);
+
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 65%;
+        }
+    }
+
+    // RIGHT CONTENT
+    &-content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 360px;
+        padding: 2rem;
+    }
+
+    &-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+    }
+
+    &-inner {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+    }
+
+    .member-label {
+        font-family: $font-serif;
+        font-size: .8rem;
+        margin-bottom: 2rem;
+    }
+
+    h2 {
+        font-family: $font-serif;
+        font-size: 1.15rem;
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+    }
+
+
+    // GOOGLE BUTTON
+    .google-login-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .75rem;
+
+        width: 100%;
+        padding: .7rem 1rem;
+
+        background-color: #fff;
+        color: var(--color-text-primary);
+        border: 1px solid var(--color-border);
+        border-radius: 50px;
+
+        font-size: .85rem;
+
+        img {
+            width: 18px;
+            height: 18px;
+        }
+
+        &:hover {
+            border: 1px solid var(--color-border-link);
+        }
+    }
+
+    .member-policy {
+        font-size: .65rem;
+        line-height: 1.8;
+        margin-top: 1.5rem;
+
+        a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+}
+
+
+// ==================================
+// RWD
+// ==================================
+
+@media (max-width: 767.98px) {
+
+    .member-modal {
+
+        .modal-dialog {
+            margin: 1rem;
+        }
+
+        &-image {
+            min-height: 180px;
+        }
+
+        &-content {
+            min-height: 300px;
+            padding: 2rem 1.5rem;
+        }
+
+    }
+
+}

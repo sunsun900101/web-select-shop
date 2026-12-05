@@ -1,0 +1,26 @@
+/* --- Collection: Colors --- */
+:root {
+
+  /* Border */
+    --color-border: #44413b;
+    --color-border-link: #44413b66;
+
+  /* Shadow */
+    --color-shadow: #27262566;
+    --color-shadow-hover: #27262533;
+
+  /* Decoration */
+    --color-decoration: #58534b;
+
+  /* Text */
+    --color-text-primary: #1f1f1f;
+    --color-text-secondary: #3d3c33;
+    --color-text-hover: #5d5b4e;
+    --color-text-disabled: #C8C6B9;
+    
+
+  /* Surface */
+    --color-surface-default: #ffffff;
+    --color-surface-primary: #fafafa;
+    --color-surface-secondary: #e9e6e2;
+}

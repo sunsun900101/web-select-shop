@@ -1,0 +1,21 @@
+@use "../helpers/variables";
+
+// Body
+body {
+    font-family: $font-sans;
+}
+
+// Heading & NavBarText
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+    font-family: $font-serif;
+}
+
+// Paragraph
+p {
+    font-family: $font-sans;
+}
