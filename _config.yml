@@ -1,0 +1,20 @@
+# GitHub Pages publishes the repository root using its built-in Jekyll workflow.
+# Keep the pinned browser dependencies, including their font assets.
+include:
+  - vendor
+
+# Publish only the website assets, not development or backend source files.
+exclude:
+  - node_modules
+  - sass
+  - scripts
+  - tests
+  - apps-script
+  - supabase
+  - package.json
+  - package-lock.json
+  - site.config.json
+  - README.md
+  - dist
+  - build
+  - out

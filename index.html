@@ -3,10 +3,13 @@
 <head>
 
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iUM2pKD6RWb3YwjmzS67XysQmuF8mFUJCaMDHfOcmsk=' 'sha256-2nNrHNUyIhdG1+ZylpRITyL6OYgSWUu7r/5qVZk8+TI=' 'sha256-khVToYBWBVV9qXqpAgtUMA27pmR68XNG9GZlFZToqqg='; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://ivwqvzoecizgkftdqpor.supabase.co; frame-src https://script.google.com https://*.googleusercontent.com; form-action 'self' https://script.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
+    <meta name="description" content="在香氣漫開的片刻，把餘白留給自己。探索 YOHAKU 的香氛選物、品牌故事與生活提案。">
+    <meta name="referrer" content="no-referrer">
+    <link rel="canonical" href="https://sunsun900101.github.io/web-select-shop/index.html">
 
-    <title>Select Shop</title>
+    <title>YOHAKU Select Shop｜香氛選物與生活提案</title>
 
     <!-- icon -->
     <link rel="icon" href="images/favicon-light.svg">
@@ -14,62 +17,65 @@
     <!-- Google Font Noto Snas / Serif TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
+
     <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+TC:wght@200..900&display=swap" 
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+TC:wght@200..900&display=swap"
         rel="stylesheet"
     >
 
-    <!-- Bootstrap font icon 1.13.2 -->
-    <link 
-        rel="stylesheet" 
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    <link
+        rel="stylesheet"
+        href="vendor/bootstrap-icons.min.css"
     >
 
     <!-- Link Swiper's CSS -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css"
+      href="vendor/swiper-bundle.min.css"
     />
 
     <!-- Css Style -->
     <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="css/accessibility.css">
 
 
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"YOHAKU Select Shop","inLanguage":"zh-TW","description":"香氛選物與生活提案作品展示網站。","url":"https://sunsun900101.github.io/web-select-shop/index.html"}</script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
 
     <header>
 
         <!-- NAVBAR -->
         <div data-include="components/navbar.html"></div>
 
-        
 
+
+        <h1 class="visually-hidden">YOHAKU Select Shop｜香氛選物與生活提案</h1>
         <div class="hero">
             <div class="container">
                 <div class="banner">
-                    
-                    
-                    <div class="swiper mySwiper">
+
+
+                    <div class="swiper mySwiper" id="hero-carousel" role="region" aria-roledescription="輪播" aria-label="冬季香氛選物">
                         <div class="swiper-wrapper">
                             <div class="swiper-slide">
-                                <img src="images/select-product-img-1.png" />
+                                <img alt="香氛選物 #01" src="images/select-product-img-1.png" />
                             </div>
                             <div class="swiper-slide">
-                                <img src="images/select-product-img-2.png" />
+                                <img alt="香氛選物 #02" src="images/select-product-img-2.png" />
                             </div>
                             <div class="swiper-slide">
-                                <img src="images/select-product-img-3.png" />
+                                <img alt="香氛選物 #03" src="images/select-product-img-3.png" />
                             </div>
-                        </div>        
+                        </div>
                         <div class="swiper-pagination"></div>
 
-                    </div>    
+                    </div>
 
-                    <img 
-                        class="banner-frame"    
-                        src="images/hero-banner-1.svg" 
+                    <img
+                        class="banner-frame"
+                        src="images/hero-banner-1.svg"
                         alt=""
                     >
 
@@ -78,8 +84,8 @@
             </div>
         </div>
     </header>
-        
-    <main>
+
+    <main id="main-content" tabindex="-1">
         <section class="about-section">
             <div class="container">
                 <div class="about-title">
@@ -111,13 +117,13 @@
 
                         <div class="col d-flex align-items-center justify-content-end">
                             <div class="about-images">
-                                <img src="images/about-image-1.jpg" alt="" class="about-image-1">
-                                <img src="images/about-image-2.jpg" alt="" class="about-image-2">
+                                <img src="images/about-image-1.jpg" alt="YOHAKU 品牌故事情境照片" class="about-image-1">
+                                <img src="images/about-image-2.jpg" alt="YOHAKU 品牌故事情境照片" class="about-image-2">
                             </div>
                         </div>
-                        
+
                     </div>
-                </div>    
+                </div>
             </div>
         </section>
 
@@ -132,7 +138,7 @@
                 <div class="col-12 col-md-3">
 
                         <div class="select-text">
-                            <h4>2026</h4>
+                            <p class="season-year">2026</p>
                             <p>WINTER</p>
                             <p>/</p>
                             <p>SELECT.</p>
@@ -143,36 +149,36 @@
                 <div class="col-6 col-md-3">
                     <div class="select-card">
                         <div class="select-image">
-                            <img src="images/select-product-img-1.png" alt="">
+                            <img src="images/select-product-img-1.png" alt="香氛選物 #01">
                         </div>
                         <div class="select-card-content">
                             <h3>#01 FRAGRANCE</h3>
-                        </div>    
-                    </div>
-                </div>
-                
-                <div class="col-6 col-md-3">
-                    <div class="select-card">
-                        <div class="select-image">
-                            <img src="images/select-product-img-2.png" alt="">
                         </div>
-                        <div class="select-card-content">
-                            <h3>#02 FRAGRANCE</h3>
-                        </div>    
                     </div>
                 </div>
 
                 <div class="col-6 col-md-3">
                     <div class="select-card">
                         <div class="select-image">
-                            <img src="images/select-product-img-3.png" alt="">
+                            <img src="images/select-product-img-2.png" alt="香氛選物 #02">
+                        </div>
+                        <div class="select-card-content">
+                            <h3>#02 FRAGRANCE</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="select-card">
+                        <div class="select-image">
+                            <img src="images/select-product-img-3.png" alt="香氛選物 #03">
                         </div>
                         <div class="select-card-content">
                             <h3>#03 FRAGRANCE</h3>
-                        </div>    
+                        </div>
                     </div>
                 </div>
-                
+
             </div>
 
             <div class="select-button">
@@ -187,35 +193,21 @@
 
     <!-- MEMBER MODAL -->
     <div data-include="components/member-modal.html"></div>
-    
 
-        <!-- Bootstrap Js 5.3.8-->
-    <script 
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
-        crossorigin="anonymous">
-    </script>
 
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
 
-    <!-- jQuery 4.0.0 -->
-    <script 
-        src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js">
-    </script>
 
-    <!-- my script -->
-    <script src="js/script.js"></script>
 
-    <!-- include -->
-     <script src="js/include.js"></script>
 
-     <!-- Supabase SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- Supabase Client -->
-    <script src="js/supabaseClient.js"></script>
 
-    <!-- Auth -->
-    <script src="js/auth.js"></script>
+    <script src="vendor/bootstrap.bundle.min.js" defer></script>
+    <script src="vendor/supabase.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/include.js" defer></script>
+    <script src="js/supabaseClient.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="vendor/swiper-bundle.min.js" defer></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>

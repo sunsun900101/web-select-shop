@@ -13,10 +13,15 @@
 *.css text eol=lf
 *.scss text eol=lf
 *.js text eol=lf
+*.mjs text eol=lf
+*.ts text eol=lf
+*.gs text eol=lf
 *.json text eol=lf
 *.md text eol=lf
+*.txt text eol=lf
 *.svg text eol=lf
 *.xml text eol=lf
+*.sql text eol=lf
 
 
 # ==========================================
@@ -25,7 +30,10 @@
 
 *.yml text eol=lf
 *.yaml text eol=lf
+*.toml text eol=lf
 *.sh text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
 
 
 # ==========================================

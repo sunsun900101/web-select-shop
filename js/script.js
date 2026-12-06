@@ -1,78 +1,39 @@
-$(function () {
-
-    // Initialize Swiper
-    if ($('.mySwiper').length > 0 && typeof Swiper !== 'undefined') {
-
-        const swiper = new Swiper('.mySwiper', {
-            spaceBetween: 30,
-            effect: 'fade',
-
-            autoplay: {
-                delay: 3000,
-                disableOnInteraction: false,
-            },
-
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-            },
+(() => {
+    "use strict";
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const slider = document.querySelector(".mySwiper");
+    if (slider && window.Swiper) {
+        const swiper = new Swiper(slider, {
+            spaceBetween: 30, effect: "fade",
+            autoplay: { delay: 3000, disableOnInteraction: true },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            a11y: { enabled: true, paginationBulletMessage: "前往第 {{index}} 張圖片" }
         });
+        let paused = media.matches;
+        function sync() {
+            const stop = paused || document.hidden;
+            if (stop) swiper.autoplay.stop(); else swiper.autoplay.start();
+            slider.setAttribute("aria-live", stop ? "polite" : "off");
+        }
+        slider.addEventListener("focusin", () => { paused = true; sync(); });
+        slider.addEventListener("pointerdown", () => { paused = true; sync(); });
+        media.addEventListener("change", () => { if (media.matches) { paused = true; sync(); } });
+        document.addEventListener("visibilitychange", sync);
+        sync();
     }
-
-
-    // deco-line-about
-    const $about = $('.about-section');
-
-    if ($about.length > 0) {
-
-        const observer = new IntersectionObserver((entries) => {
-
-            entries.forEach((entry) => {
-
-                const isVisible = entry.isIntersecting;
-
-                $(entry.target).toggleClass('is-visible', isVisible);
-
-            });
-
-        }, {
-            threshold: 0,
-            rootMargin: '-85% 0px -35% 0px',
-        });
-
-        $about.each(function () {
-            observer.observe(this);
-        });
+    for (const selector of [".about-section", ".magazine-section"]) {
+        if (!("IntersectionObserver" in window)) continue;
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => entry.target.classList.toggle("is-visible", entry.isIntersecting));
+        }, { threshold: 0.1 });
+        document.querySelectorAll(selector).forEach(element => observer.observe(element));
     }
-
-    // deco-line-magazine
-    const $magazine = $('.magazine-section');
-
-    if ($magazine.length > 0) {
-
-        const observer = new IntersectionObserver((entries) => {
-
-            entries.forEach((entry) => {
-
-                const isVisible = entry.isIntersecting;
-
-                $(entry.target).toggleClass('is-visible', isVisible);
-
-            });
-
-        }, {
-            threshold: 0,
-            rootMargin: '-150% 0px -120% 0px',
-        });
-
-        $magazine.each(function () {
-            observer.observe(this);
-        });
+    const menu = document.querySelector(".member-menu");
+    const tabs = document.querySelector("#productCategoryTabs");
+    const desktop = matchMedia("(min-width: 768px)");
+    function orientation() {
+        tabs?.setAttribute("aria-orientation", desktop.matches ? "vertical" : "horizontal");
+        menu?.setAttribute("aria-orientation", "vertical");
     }
-
-});
+    window.addEventListener("resize", orientation); orientation();
+})();

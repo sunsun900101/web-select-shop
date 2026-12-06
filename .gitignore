@@ -17,6 +17,13 @@ node_modules/
 *.p12
 *.pfx
 
+# Apps Script clasp OAuth credentials (project settings in .clasp.json are not secrets).
+.clasprc.json
+
+# Supabase CLI local project cache and branch state; keep migrations and config.toml.
+/supabase/.temp/
+/supabase/.branches/
+
 
 # ==========================================
 # Build Outputs（編譯與打包產物）
@@ -100,6 +107,9 @@ temp/
 # ==========================================
 *.local
 
+# Local project notes（僅留本機，不提交到 GitHub）
+/README.md
+
 
 # ==========================================
 # User Uploads（使用者上傳檔案）
@@ -109,6 +119,6 @@ temp-images/
 
 
 # ==========================================
-# Source Maps（正式環境可選擇忽略）
+# Source Maps（建置可重建，不提交生成檔）
 # ==========================================
-# *.map
+*.map

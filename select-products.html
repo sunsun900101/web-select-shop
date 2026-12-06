@@ -1,12 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iUM2pKD6RWb3YwjmzS67XysQmuF8mFUJCaMDHfOcmsk=' 'sha256-2nNrHNUyIhdG1+ZylpRITyL6OYgSWUu7r/5qVZk8+TI=' 'sha256-khVToYBWBVV9qXqpAgtUMA27pmR68XNG9GZlFZToqqg='; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://ivwqvzoecizgkftdqpor.supabase.co; frame-src https://script.google.com https://*.googleusercontent.com; form-action 'self' https://script.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
+    <meta name="description" content="瀏覽 YOHAKU 冬季香氛選物與新品。本網站為作品展示，商品及價格僅供介面示範。">
+    <meta name="referrer" content="no-referrer">
+    <link rel="canonical" href="https://sunsun900101.github.io/web-select-shop/select-products.html">
 
-    <title>Select Shop</title>
+    <title>香氛選物｜YOHAKU Select Shop</title>
 
     <!-- Favicon -->
     <link rel="icon" href="images/favicon-light.svg">
@@ -20,18 +22,19 @@
         rel="stylesheet"
     >
 
-    <!-- Bootstrap Icons -->
     <link
         rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+        href="vendor/bootstrap-icons.min.css"
     >
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="css/accessibility.css">
 
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
 
     <!-- HEADER -->
     <header>
@@ -40,9 +43,11 @@
 
 
     <!-- MAIN -->
-    <main>
+    <main id="main-content" tabindex="-1">
 
         <section class="select-products-section">
+            <h1 class="visually-hidden">香氛選物｜YOHAKU Select Shop</h1>
+            <p id="shop-status" class="container" role="status"></p>
 
             <div class="container">
 
@@ -50,7 +55,7 @@
                 <div class="select-banner">
                     <img
                         src="images/select-product-banner.jpg"
-                        alt=""
+                        alt="YOHAKU 冬季香氛選物"
                     >
                 </div>
 
@@ -65,7 +70,7 @@
                         <div
                             class="nav select-tab-list"
                             id="productCategoryTabs"
-                            role="tablist"
+                            role="tablist" aria-label="商品分類"
                             aria-orientation="vertical"
                         >
 
@@ -133,22 +138,23 @@
                             tabindex="0"
                         >
 
-                            <div class="row row-cols-2 select-product-list g-5">
+                            <h2 class="visually-hidden">香氛商品</h2>
+                            <ul class="row row-cols-2 select-product-list g-5">
 
 
                                 <!-- PRODUCT 01 -->
-                                <div class="col">
-                                    <div class="select-product-item">
+                                <li class="col">
+                                    <article class="select-product-item">
 
                                         <img
                                             src="images/select-product-img-1.png"
-                                            alt=""
+                                            alt="香氛選物 #01"
                                             class="select-product-img"
                                         >
 
                                         <img
                                             src="images/select-product-New icon.svg"
-                                            alt=""
+                                            alt="新品"
                                             class="select-product-newicon"
                                         >
 
@@ -187,23 +193,23 @@
                                             <i class="bi bi-cart" aria-hidden="true"></i>
                                         </button>
 
-                                    </div>
-                                </div>
+                                    </article>
+                                </li>
 
 
                                 <!-- PRODUCT 02 -->
-                                <div class="col">
-                                    <div class="select-product-item">
+                                <li class="col">
+                                    <article class="select-product-item">
 
                                         <img
                                             src="images/select-product-img-2.png"
-                                            alt=""
+                                            alt="香氛選物 #02"
                                             class="select-product-img"
                                         >
 
                                         <img
                                             src="images/select-product-New icon.svg"
-                                            alt=""
+                                            alt="新品"
                                             class="select-product-newicon"
                                         >
 
@@ -241,23 +247,23 @@
                                             <i class="bi bi-cart" aria-hidden="true"></i>
                                         </button>
 
-                                    </div>
-                                </div>
+                                    </article>
+                                </li>
 
 
                                 <!-- PRODUCT 03 -->
-                                <div class="col">
-                                    <div class="select-product-item">
+                                <li class="col">
+                                    <article class="select-product-item">
 
                                         <img
                                             src="images/select-product-img-3.png"
-                                            alt=""
+                                            alt="香氛選物 #03"
                                             class="select-product-img"
                                         >
 
                                         <img
                                             src="images/select-product-New icon.svg"
-                                            alt=""
+                                            alt="新品"
                                             class="select-product-newicon"
                                         >
 
@@ -295,11 +301,11 @@
                                             <i class="bi bi-cart" aria-hidden="true"></i>
                                         </button>
 
-                                    </div>
-                                </div>
+                                    </article>
+                                </li>
 
 
-                            </div>
+                            </ul>
 
                         </div>
 
@@ -317,22 +323,23 @@
                             tabindex="0"
                         >
 
-                            <div class="row row-cols-2 select-product-list g-5">
+                            <h2 class="visually-hidden">香氛商品</h2>
+                            <ul class="row row-cols-2 select-product-list g-5">
 
 
                                 <!-- PRODUCT 01 -->
-                                <div class="col">
-                                    <div class="select-product-item">
+                                <li class="col">
+                                    <article class="select-product-item">
 
                                         <img
                                             src="images/select-product-img-1.png"
-                                            alt=""
+                                            alt="香氛選物 #01"
                                             class="select-product-img"
                                         >
 
                                         <img
                                             src="images/select-product-New icon.svg"
-                                            alt=""
+                                            alt="新品"
                                             class="select-product-newicon"
                                         >
 
@@ -370,23 +377,23 @@
                                             <i class="bi bi-cart" aria-hidden="true"></i>
                                         </button>
 
-                                    </div>
-                                </div>
+                                    </article>
+                                </li>
 
 
                                 <!-- PRODUCT 02 -->
-                                <div class="col">
-                                    <div class="select-product-item">
+                                <li class="col">
+                                    <article class="select-product-item">
 
                                         <img
                                             src="images/select-product-img-2.png"
-                                            alt=""
+                                            alt="香氛選物 #02"
                                             class="select-product-img"
                                         >
 
                                         <img
                                             src="images/select-product-New icon.svg"
-                                            alt=""
+                                            alt="新品"
                                             class="select-product-newicon"
                                         >
 
@@ -424,23 +431,23 @@
                                             <i class="bi bi-cart" aria-hidden="true"></i>
                                         </button>
 
-                                    </div>
-                                </div>
+                                    </article>
+                                </li>
 
 
                                 <!-- PRODUCT 03 -->
-                                <div class="col">
-                                    <div class="select-product-item">
+                                <li class="col">
+                                    <article class="select-product-item">
 
                                         <img
                                             src="images/select-product-img-3.png"
-                                            alt=""
+                                            alt="香氛選物 #03"
                                             class="select-product-img"
                                         >
 
                                         <img
                                             src="images/select-product-New icon.svg"
-                                            alt=""
+                                            alt="新品"
                                             class="select-product-newicon"
                                         >
 
@@ -478,17 +485,17 @@
                                             <i class="bi bi-cart" aria-hidden="true"></i>
                                         </button>
 
-                                    </div>
-                                </div>
+                                    </article>
+                                </li>
 
 
                                 <!-- PRODUCT 04 -->
-                                <div class="col">
-                                    <div class="select-product-item">
+                                <li class="col">
+                                    <article class="select-product-item">
 
                                         <img
                                             src="images/select-product-img-4.png"
-                                            alt=""
+                                            alt="香氛選物 #04"
                                             class="select-product-img"
                                         >
 
@@ -526,17 +533,17 @@
                                             <i class="bi bi-cart" aria-hidden="true"></i>
                                         </button>
 
-                                    </div>
-                                </div>
+                                    </article>
+                                </li>
 
 
                                 <!-- PRODUCT 05 -->
-                                <div class="col">
-                                    <div class="select-product-item">
+                                <li class="col">
+                                    <article class="select-product-item">
 
                                         <img
                                             src="images/select-product-img-5.png"
-                                            alt=""
+                                            alt="香氛選物 #05"
                                             class="select-product-img"
                                         >
 
@@ -574,17 +581,17 @@
                                             <i class="bi bi-cart" aria-hidden="true"></i>
                                         </button>
 
-                                    </div>
-                                </div>
+                                    </article>
+                                </li>
 
 
                                 <!-- PRODUCT 06 -->
-                                <div class="col">
-                                    <div class="select-product-item">
+                                <li class="col">
+                                    <article class="select-product-item">
 
                                         <img
                                             src="images/select-product-img-6.png"
-                                            alt=""
+                                            alt="香氛選物 #06"
                                             class="select-product-img"
                                         >
 
@@ -622,11 +629,11 @@
                                             <i class="bi bi-cart" aria-hidden="true"></i>
                                         </button>
 
-                                    </div>
-                                </div>
+                                    </article>
+                                </li>
 
 
-                            </div>
+                            </ul>
 
                         </div>
 
@@ -653,39 +660,25 @@
     <!-- JAVASCRIPT -->
     <!-- ================================== -->
 
-    <!-- Bootstrap JS -->
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"
-    ></script>
 
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
 
-    <!-- jQuery -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js"></script>
 
-    <!-- Supabase SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- Supabase Client -->
-    <script src="js/supabaseClient.js"></script>
 
-    <!-- Auth -->
-    <script src="js/auth.js"></script>
 
-    <!-- Favorites -->
-    <script src="js/favorites.js"></script>
 
-    <!-- Cart -->
-    <script src="js/cart.js"></script>
 
-    <!-- My Script -->
-    <script src="js/script.js"></script>
 
-    <!-- Include Components -->
-    <script src="js/include.js"></script>
-
+    <script src="vendor/bootstrap.bundle.min.js" defer></script>
+    <script src="vendor/supabase.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/include.js" defer></script>
+    <script src="js/supabaseClient.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/commerce.js" defer></script>
+    <script src="js/favorites.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
