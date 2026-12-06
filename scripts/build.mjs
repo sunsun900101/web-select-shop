@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, copyFile, cp, readdir, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import * as sass from 'sass';
+import { renderNavbar } from './render-navbar.mjs';
 
 const site = JSON.parse(await readFile('site.config.json', 'utf8'));
 const configured = process.env.SITE_URL ?? site.url;
@@ -31,10 +32,13 @@ await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const folder of ['css','js','images','components','vendor']) await cp(folder, `dist/${folder}`, { recursive: true, filter: source => !source.split('/').some(s => s.startsWith('._')) && !source.endsWith('.map') });
 const pages = (await readdir('.')).filter(file => file.endsWith('.html') && !file.startsWith('.'));
+const navbar = await readFile('components/navbar.html', 'utf8');
 const hashes = new Set();
 const publicPages = [];
 for (const file of pages) {
     let html = (await readFile(file, 'utf8')).replace(/\s*<meta http-equiv="Content-Security-Policy"[^>]*>/g, '');
+    // Navigation must be present before JavaScript or component fetches finish.
+    html = renderNavbar(html, navbar, file);
     if (base) html = html.replace(/(<link rel="canonical" href=")[^"]+("\s*>)/, `$1${new URL(file, base).href}$2`);
     html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (_, text) => {
         hashes.add(`'sha256-${createHash('sha256').update(text).digest('base64')}'`);
