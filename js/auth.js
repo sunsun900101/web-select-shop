@@ -1,4 +1,3 @@
-
 // ==================================
 // YOHAKU GOOGLE LOGIN & MEMBER AUTH
 // ==================================
@@ -186,9 +185,7 @@
 
         if (signoutButton) {
 
-            // 不論登入或登出都顯示按鈕
             signoutButton.hidden = false;
-
 
             if (user) {
 
@@ -338,6 +335,10 @@
             if (error) throw error;
 
 
+            // 同步目前登入狀態
+            updateMemberUI(data.session?.user || null);
+
+
             // 已登入
             if (data.session?.user) {
 
@@ -393,6 +394,10 @@
             const { data, error } = await supabase.auth.getSession();
 
             if (error) throw error;
+
+
+            // 同步目前登入狀態
+            updateMemberUI(data.session?.user || null);
 
 
             // 已登入
@@ -544,24 +549,23 @@
 
         try {
 
-            // 取得最新登入狀態
-            const { data, error } = await supabase.auth.getSession();
-
-            if (error) throw error;
+            // 優先依照按鈕目前的操作狀態判斷
+            let action = button.dataset.authAction;
 
 
-            // ==================================
-            // SIGN OUT
-            // ==================================
+            // 如果沒有操作狀態，才重新讀取 Supabase Session
+            if (
+                action !== "signin" &&
+                action !== "signout"
+            ) {
 
-            if (data.session?.user) {
+                const { data, error } = await supabase.auth.getSession();
 
-                const { error: signOutError } =
-                    await supabase.auth.signOut();
+                if (error) throw error;
 
-                if (signOutError) throw signOutError;
-
-                console.log("會員已成功登出");
+                action = data.session?.user
+                    ? "signout"
+                    : "signin";
 
             }
 
@@ -570,12 +574,79 @@
             // SIGN IN
             // ==================================
 
-            else {
+            if (action === "signin") {
 
+                // 直接開啟 Google 登入視窗
                 await openMemberModal();
+
+                return;
 
             }
 
+
+            // ==================================
+            // SIGN OUT
+            // ==================================
+
+            if (action === "signout") {
+
+                console.log("開始登出目前瀏覽器的會員工作階段...");
+
+
+                // 只登出目前瀏覽器
+                // 避免 global 登出失敗時保留目前的登入狀態
+                const { error: signOutError } =
+                    await supabase.auth.signOut({
+                        scope: "local"
+                    });
+
+
+                // 再次確認目前瀏覽器是否仍有 Session
+                const {
+                    data: sessionData,
+                    error: sessionError
+                } = await supabase.auth.getSession();
+
+                if (sessionError) {
+                    throw sessionError;
+                }
+
+
+                // 已成功清除目前瀏覽器的 Session
+                if (!sessionData.session) {
+
+                    // 確保會員畫面切換成訪客狀態
+                    updateMemberUI(null);
+
+                    console.log("目前瀏覽器已成功登出。");
+
+
+                    // local 登出時，即使伺服器端撤銷 Refresh Token 失敗，
+                    // 目前瀏覽器仍已登出。
+                    if (signOutError) {
+
+                        console.warn(
+                            "本機 Session 已清除，但伺服器端撤銷工作階段時發生錯誤：",
+                            signOutError
+                        );
+
+                    }
+
+                    return;
+
+                }
+
+
+                // Session 仍存在，代表登出未成功
+                if (signOutError) {
+                    throw signOutError;
+                }
+
+                throw new Error(
+                    "登出後仍偵測到有效的會員 Session。"
+                );
+
+            }
 
         } catch (error) {
 
@@ -715,6 +786,22 @@
 
     supabase.auth.onAuthStateChange((event, session) => {
 
+        console.log("Supabase Auth Event:", event);
+
+
+        // SIGNED OUT
+        if (event === "SIGNED_OUT") {
+
+            updateMemberUI(null);
+
+            console.log("會員已登出");
+
+            return;
+
+        }
+
+
+        // INITIAL SESSION / SIGNED IN / TOKEN UPDATED
         if (
             event === "INITIAL_SESSION" ||
             event === "SIGNED_IN" ||
@@ -723,15 +810,6 @@
         ) {
 
             updateMemberUI(session?.user || null);
-
-        }
-
-
-        if (event === "SIGNED_OUT") {
-
-            updateMemberUI(null);
-
-            console.log("會員已登出");
 
         }
 
