@@ -64,6 +64,7 @@
                     action="https://script.google.com/macros/s/AKfycbzRdtZrhxRK8QIUGRFNkzqzodp9sNQGnJxoCVyCDPAk6xhxA3fknijxsaGRLGX-sXup/exec"
                     method="POST"
                     target="contact-response-frame"
+                    novalidate
                 >
 
                     <!-- NAME -->
@@ -76,15 +77,20 @@
                             您的姓名
                         </label>
 
-                        <input
-                            type="text"
-                            class="form-control"
-                            id="form-name"
-                            name="name"
-                            autocomplete="name"
-                            maxlength="80"
-                            required
-                        >
+                        <div class="form-field">
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="form-name"
+                                name="name"
+                                autocomplete="name"
+                                maxlength="80"
+                                aria-describedby="form-name-feedback"
+                                required
+                            >
+                            <div id="form-name-feedback" class="invalid-feedback">請填寫您的姓名（最多 80 字）。</div>
+                            <div id="form-name-valid-feedback" class="valid-feedback">已填寫</div>
+                        </div>
 
                     </div>
 
@@ -99,15 +105,22 @@
                             您的電話
                         </label>
 
-                        <input
-                            type="tel"
-                            class="form-control"
-                            id="form-phone"
-                            name="phone"
-                            autocomplete="tel"
-                            maxlength="30"
-                            required
-                        >
+                        <div class="form-field">
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="form-phone"
+                                name="phone"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                pattern="09[0-9]{8}"
+                                maxlength="30"
+                                aria-describedby="form-phone-feedback"
+                                required
+                            >
+                            <div id="form-phone-feedback" class="invalid-feedback">請輸入 09 開頭的 10 位手機號碼，例如 0912345678（不含空格或符號）。</div>
+                            <div id="form-phone-valid-feedback" class="valid-feedback">格式正確</div>
+                        </div>
 
                     </div>
 
@@ -122,15 +135,21 @@
                             電子郵件
                         </label>
 
-                        <input
-                            type="email"
-                            class="form-control"
-                            id="form-mail"
-                            name="email"
-                            autocomplete="email"
-                            maxlength="254"
-                            required
-                        >
+                        <div class="form-field">
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="form-mail"
+                                name="email"
+                                autocomplete="email"
+                                pattern="[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}"
+                                maxlength="254"
+                                aria-describedby="form-mail-feedback"
+                                required
+                            >
+                            <div id="form-mail-feedback" class="invalid-feedback">請輸入完整電子郵件，包含半形 @ 與網域，例如 name@example.com。</div>
+                            <div id="form-mail-valid-feedback" class="valid-feedback">格式正確</div>
+                        </div>
 
                     </div>
 
@@ -145,13 +164,19 @@
                             留言內容
                         </label>
 
-                        <textarea
-                            class="form-control"
-                            id="form-textarea"
-                            name="message"
-                            rows="10"
-                            maxlength="3000" required
-                        ></textarea>
+                        <div class="form-field">
+                            <textarea
+                                class="form-control"
+                                id="form-textarea"
+                                name="message"
+                                rows="10"
+                                maxlength="3000"
+                                aria-describedby="form-textarea-feedback"
+                                required
+                            ></textarea>
+                            <div id="form-textarea-feedback" class="invalid-feedback">請填寫留言內容（最多 3,000 字）。</div>
+                            <div id="form-textarea-valid-feedback" class="valid-feedback">已填寫</div>
+                        </div>
 
                     </div>
 
@@ -194,7 +219,11 @@
 
 
                     <input type="hidden" name="startedAt">
-                    <label><input type="checkbox" name="consent" value="yes" required> 我已閱讀<a href="privacy.html">隱私權政策</a>，同意為回覆留言使用以上資料。</label>
+                    <label class="text-center">
+                        <input type="checkbox" class="form-check-input" id="form-consent" name="consent" value="yes" aria-describedby="form-consent-feedback" required> 我已閱讀<a href="privacy.html">隱私權政策</a>，同意為回覆留言使用以上資料。
+                        <span id="form-consent-feedback" class="invalid-feedback">請先閱讀隱私權政策並勾選同意。</span>
+                        <span id="form-consent-valid-feedback" class="valid-feedback">已勾選同意</span>
+                    </label>
                     <noscript><p>請啟用 JavaScript，以送出表單並確認收件結果。</p></noscript>
                     <!-- SUBMIT -->
                     <div class="form-list">

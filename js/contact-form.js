@@ -6,6 +6,9 @@
     if (!form || !frame || !message) return;
     const submit = form.querySelector('[type="submit"]');
     if (!submit) return;
+    const fields = [...form.querySelectorAll('.form-control, .form-check-input')];
+    const touched = new Set();
+    let showingValidationError = false;
     let pending = null, lastPayload = "", requestId = "", timer;
     let startedAt = Date.now();
     const enabled = window.YOHAKU_CONFIG?.contactEnabled === true;
@@ -14,6 +17,47 @@
         submit.disabled = true;
         message.textContent = "聯絡表單目前暫停收件，請稍後再試。";
     }
+    function validateField(field, normalize = false) {
+        if (normalize && field.type !== "checkbox") field.value = field.value.trim();
+        field.setCustomValidity("");
+        const feedback = document.getElementById(`${field.id}-feedback`);
+        if (field.type !== "checkbox" && (!field.value.trim() || (field.maxLength >= 0 && field.value.length > field.maxLength))) {
+            field.setCustomValidity(feedback.textContent);
+        }
+        const valid = field.checkValidity();
+        field.classList.toggle("is-valid", valid);
+        field.classList.toggle("is-invalid", !valid);
+        field.setAttribute("aria-invalid", String(!valid));
+        field.setAttribute("aria-describedby", `${field.id}-${valid ? "valid-" : ""}feedback`);
+        if (showingValidationError && fields.every(input => input.validity.valid)) {
+            message.textContent = "";
+            showingValidationError = false;
+        }
+        return valid;
+    }
+    for (const field of fields) {
+        field.addEventListener("blur", () => {
+            touched.add(field);
+            validateField(field, true);
+        });
+        field.addEventListener("input", () => {
+            if (touched.has(field)) validateField(field);
+        });
+        field.addEventListener("change", () => {
+            touched.add(field);
+            validateField(field, true);
+        });
+    }
+    form.addEventListener("reset", () => {
+        touched.clear();
+        showingValidationError = false;
+        for (const field of fields) {
+            field.setCustomValidity("");
+            field.classList.remove("is-valid", "is-invalid");
+            field.removeAttribute("aria-invalid");
+            field.setAttribute("aria-describedby", `${field.id}-feedback`);
+        }
+    });
     function withinResponseFrame(source) {
         // Apps Script HtmlService responds from a nested sandbox frame.
         try {
@@ -32,7 +76,18 @@
         } catch { return false; }
     }
     form.addEventListener("submit", event => {
-        if (!enabled || pending || !form.reportValidity()) { event.preventDefault(); return; }
+        if (!enabled || pending) { event.preventDefault(); return; }
+        const invalidFields = fields.filter(field => {
+            touched.add(field);
+            return !validateField(field, true);
+        });
+        if (invalidFields.length) {
+            event.preventDefault();
+            message.textContent = "請修正標示有誤的欄位後再送出。";
+            showingValidationError = true;
+            invalidFields[0].focus();
+            return;
+        }
         if (location.origin === "null" || !crypto.randomUUID) {
             event.preventDefault(); message.textContent = "請使用 HTTPS 或 localhost 開啟網站。"; return;
         }
