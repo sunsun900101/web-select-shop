@@ -9,6 +9,7 @@
     display: flex;
     gap: 2rem;
 
+
     // ==================================
     // MEMBER MENU
     // ==================================
@@ -47,6 +48,7 @@
                 text-underline-offset: .4rem;
             }
         }
+
 
         // SIGN OUT
         .signout-btn {
@@ -95,6 +97,22 @@
         .member-cart {
             padding: 5rem 1rem;
             border-top: 1px solid var(--color-border);
+        }
+
+
+        // ==================================
+        // REMOVE BLUE FOCUS OUTLINE
+        // ==================================
+
+        .tab-pane {
+
+            &:focus,
+            &:focus-visible,
+            &:active {
+                outline: none !important;
+                box-shadow: none !important;
+            }
+
         }
 
 
@@ -381,8 +399,6 @@
         margin-top: 2rem;
         padding-top: 1.25rem;
 
-        border-top: 1px solid var(--color-border);
-
         font-family: $font-serif;
         color: var(--color-text-primary);
 
@@ -390,6 +406,22 @@
             font-size: 1.1rem;
             font-weight: 500;
             font-variant-numeric: tabular-nums;
+        }
+    }
+
+
+    // CHECKOUT
+    .cart-checkout {
+        display: flex;
+        justify-content: flex-end;
+        padding-block: 2rem;
+
+        .cart-check-btn {
+            border: 0;
+
+            &:hover {
+                color: var(--color-text-hover);
+            }
         }
     }
 

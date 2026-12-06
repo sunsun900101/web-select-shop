@@ -7,6 +7,7 @@
 
     "use strict";
 
+
     // ==================================
     // SETTINGS
     // ==================================
@@ -17,7 +18,7 @@
     const supabase = window.yohakuSupabase;
 
     if (!supabase) {
-        console.error("Supabase 尚未初始化，購物車功能無法啟用。");
+        console.error("Supabase 尚未初始化，請檢查 supabaseClient.js");
         return;
     }
 
@@ -34,7 +35,6 @@
             return null;
         }
 
-        // 每位會員獨立購物車
         return `${CART_KEY}:${currentUser.id}`;
 
     }
@@ -85,21 +85,26 @@
 
             return storedData
                 .filter(item => {
+
                     return (
                         isValidProduct(item) &&
                         Number.isInteger(item.quantity) &&
                         item.quantity >= 1
                     );
+
                 })
                 .map(item => ({
+
                     id: item.id,
                     name: item.name,
                     price: item.price,
                     image: item.image,
+
                     quantity: Math.min(
                         item.quantity,
                         MAX_QUANTITY
                     )
+
                 }));
 
         } catch (error) {
@@ -146,7 +151,7 @@
 
 
     // ==================================
-    // GET PRODUCT FROM BUTTON
+    // GET PRODUCT DATA
     // ==================================
 
     function getProductData(button) {
@@ -180,34 +185,76 @@
 
 
     // ==================================
-    // OPEN LOGIN MODAL
+    // WAIT FOR MEMBER MODAL
     // ==================================
 
-    function openLoginModal() {
+    function waitForMemberModal(timeout = 5000) {
 
-        const modalElement = document.querySelector(
+        const existingModal = document.querySelector(
             "#memberModal"
         );
 
-        if (!modalElement) {
-
-            console.error(
-                "找不到 memberModal，請確認 member-modal.html 已載入。"
-            );
-
-            alert("登入視窗尚未載入，請重新整理頁面後再試。");
-
-            return;
-
+        if (existingModal) {
+            return Promise.resolve(existingModal);
         }
+
+        return new Promise((resolve, reject) => {
+
+            const observer = new MutationObserver(() => {
+
+                const modal = document.querySelector(
+                    "#memberModal"
+                );
+
+                if (modal) {
+
+                    observer.disconnect();
+
+                    clearTimeout(timer);
+
+                    resolve(modal);
+
+                }
+
+            });
+
+
+            // 等待 include.js 載入 Modal
+            observer.observe(document.body, {
+
+                childList: true,
+
+                subtree: true
+
+            });
+
+
+            const timer = setTimeout(() => {
+
+                observer.disconnect();
+
+                reject(
+                    new Error("登入視窗載入逾時，請重新整理頁面。")
+                );
+
+            }, timeout);
+
+        });
+
+    }
+
+
+    // ==================================
+    // OPEN LOGIN MODAL
+    // ==================================
+
+    async function openLoginModal() {
+
+        const modalElement = await waitForMemberModal();
 
         if (!window.bootstrap?.Modal) {
 
-            console.error("Bootstrap Modal 尚未載入。");
-
-            alert("登入功能載入失敗，請重新整理頁面後再試。");
-
-            return;
+            throw new Error("Bootstrap Modal 尚未載入。");
 
         }
 
@@ -240,47 +287,124 @@
 
 
     // ==================================
+    // ADD BUTTON FEEDBACK
+    // ==================================
+
+    function showAddSuccess(button) {
+
+        const label = button.querySelector("span");
+
+        const icon = button.querySelector("i");
+
+        if (!label) return;
+
+        // 保存原始文字
+        const originalText =
+            button.dataset.originalText || label.textContent;
+
+        button.dataset.originalText = originalText;
+
+
+        // 清除前一次計時
+        if (button._cartFeedbackTimer) {
+
+            clearTimeout(button._cartFeedbackTimer);
+
+        }
+
+
+        // 顯示加入成功
+        label.textContent = "Added to cart";
+
+        if (icon) {
+            icon.className = "bi bi-check2";
+        }
+
+        button.classList.add("is-added");
+
+        button.setAttribute(
+            "aria-label",
+            "已成功加入購物車"
+        );
+
+
+        // 恢復原本按鈕
+        button._cartFeedbackTimer = setTimeout(() => {
+
+            label.textContent = originalText;
+
+            if (icon) {
+                icon.className = "bi bi-cart";
+            }
+
+            button.classList.remove("is-added");
+
+            button.setAttribute(
+                "aria-label",
+                `加入購物車：${button.dataset.productName}`
+            );
+
+            delete button._cartFeedbackTimer;
+
+        }, 1600);
+
+    }
+
+
+    // ==================================
     // ADD TO CART
     // ==================================
 
     async function addToCart(button) {
 
-        if (button.disabled) {
+        if (button.dataset.processing === "true") {
             return;
         }
 
+        button.dataset.processing = "true";
+
         button.disabled = true;
+
 
         try {
 
-            // 重新確認會員登入狀態
+            // ==================================
+            // CHECK LOGIN STATUS
+            // ==================================
+
             const user = await getCurrentUser();
 
-            // 未登入：不允許加入購物車
+
+            // 未登入：禁止加入購物車
             if (!user) {
 
-                renderCart();
+                console.log("尚未登入，請先登入會員。");
 
-                openLoginModal();
+                await openLoginModal();
 
                 return;
 
             }
 
 
-            // 取得商品資料
+            // ==================================
+            // GET PRODUCT DATA
+            // ==================================
+
             const product = getProductData(button);
 
             if (!product) {
 
-                console.error("商品資料不完整：", button);
-
-                alert("商品資料讀取失敗，請稍後再試。");
-
-                return;
+                throw new Error(
+                    "商品資料不完整，請檢查 data-product-* 屬性。"
+                );
 
             }
 
+
+            // ==================================
+            // GET EXISTING CART
+            // ==================================
 
             const cart = getCart();
 
@@ -289,12 +413,17 @@
             );
 
 
-            // 已存在商品：增加數量
+            // ==================================
+            // UPDATE QUANTITY
+            // ==================================
+
             if (existingProduct) {
 
                 if (existingProduct.quantity >= MAX_QUANTITY) {
 
-                    alert(`單一商品最多只能加入 ${MAX_QUANTITY} 件。`);
+                    alert(
+                        `單一商品最多只能加入 ${MAX_QUANTITY} 件。`
+                    );
 
                     return;
 
@@ -304,43 +433,71 @@
 
             } else {
 
-                // 新商品：加入購物車
+                // 新商品加入購物車
                 cart.push({
+
                     ...product,
+
                     quantity: 1
+
                 });
 
             }
 
 
-            // 儲存購物車
+            // ==================================
+            // SAVE CART
+            // ==================================
+
             const saved = saveCart(cart);
 
             if (!saved) {
 
-                alert("購物車儲存失敗，請稍後再試。");
-
-                return;
+                throw new Error(
+                    "無法儲存購物車，請檢查瀏覽器儲存空間。"
+                );
 
             }
 
 
-            // 更新畫面
+            // ==================================
+            // UPDATE UI
+            // ==================================
+
             renderCart();
 
-            console.log(
-                `已加入購物車：${product.name}`
+            showAddSuccess(button);
+
+
+            // 通知其他購物車相關功能
+            window.dispatchEvent(
+                new CustomEvent("yohaku:cart-updated", {
+                    detail: {
+                        userId: currentUser.id,
+                        cart: getCart()
+                    }
+                })
             );
+
+
+            console.log("成功加入購物車：", product.name);
+
+            console.log("目前購物車：", getCart());
+
 
         } catch (error) {
 
             console.error("加入購物車失敗：", error);
 
-            alert("目前無法確認會員登入狀態，請稍後再試。");
+            alert(
+                error.message || "加入購物車失敗，請稍後再試。"
+            );
 
         } finally {
 
             button.disabled = false;
+
+            delete button.dataset.processing;
 
         }
 
@@ -351,7 +508,12 @@
     // CREATE CART ACTION BUTTON
     // ==================================
 
-    function createActionButton(action, productId, iconName, label) {
+    function createActionButton(
+        action,
+        productId,
+        iconName,
+        label
+    ) {
 
         const button = document.createElement("button");
 
@@ -364,6 +526,7 @@
         button.dataset.productId = productId;
 
         button.setAttribute("aria-label", label);
+
 
         const icon = document.createElement("i");
 
@@ -390,13 +553,13 @@
 
         const cartTotal = document.querySelector("#cart-total");
 
+
         // 目前不在會員頁
         if (!cartList || !cartEmpty || !cartTotal) {
             return;
         }
 
 
-        // 清空舊畫面
         cartList.replaceChildren();
 
 
@@ -422,29 +585,31 @@
         const hasItems = cart.length > 0;
 
 
-        // 空購物車
+        // EMPTY STATE
         cartList.hidden = !hasItems;
 
         cartEmpty.hidden = hasItems;
 
-        cartEmpty.textContent = "Your cart is currently empty.";
+        cartEmpty.textContent =
+            "Your cart is currently empty.";
 
 
-        // 計算總金額
+        // TOTAL
         const total = cart.reduce((sum, item) => {
 
             return sum + item.price * item.quantity;
 
         }, 0);
 
-
         cartTotal.textContent = formatPrice(total);
 
 
-        // 建立購物車商品
+        // ==================================
+        // CART ITEMS
+        // ==================================
+
         cart.forEach(product => {
 
-            // CART ITEM
             const item = document.createElement("article");
 
             item.className = "cart-item";
@@ -496,7 +661,8 @@
                 `減少 ${product.name} 數量`
             );
 
-            decreaseButton.disabled = product.quantity <= 1;
+            decreaseButton.disabled =
+                product.quantity <= 1;
 
 
             // QUANTITY
@@ -528,7 +694,7 @@
             );
 
 
-            // ITEM SUBTOTAL
+            // SUBTOTAL
             const subtotal = document.createElement("p");
 
             subtotal.className = "cart-item-subtotal";
@@ -583,16 +749,16 @@
 
         button.disabled = true;
 
+
         try {
 
-            // 確認會員登入狀態
             const user = await getCurrentUser();
 
             if (!user) {
 
                 renderCart();
 
-                openLoginModal();
+                await openLoginModal();
 
                 return;
 
@@ -614,7 +780,7 @@
             }
 
 
-            // 增加數量
+            // INCREASE
             if (action === "increase") {
 
                 if (product.quantity < MAX_QUANTITY) {
@@ -624,7 +790,7 @@
             }
 
 
-            // 減少數量
+            // DECREASE
             else if (action === "decrease") {
 
                 if (product.quantity > 1) {
@@ -634,16 +800,14 @@
             }
 
 
-            // 刪除商品
+            // REMOVE
             else if (action === "remove") {
 
                 const updatedCart = cart.filter(
                     item => item.id !== productId
                 );
 
-                const saved = saveCart(updatedCart);
-
-                if (!saved) {
+                if (!saveCart(updatedCart)) {
                     throw new Error("無法儲存購物車資料。");
                 }
 
@@ -654,13 +818,13 @@
             }
 
 
-            const saved = saveCart(cart);
-
-            if (!saved) {
-                throw new Error("無法儲存購物車資料。");
+            if (!saveCart(cart)) {
+                throw new Error("無法更新購物車資料。");
             }
 
+
             renderCart();
+
 
         } catch (error) {
 
@@ -737,8 +901,13 @@
 
     window.addEventListener("storage", event => {
 
-        if (event.key === getCartKey() || event.key === null) {
+        if (
+            event.key === getCartKey() ||
+            event.key === null
+        ) {
+
             renderCart();
+
         }
 
     });
@@ -752,11 +921,14 @@
 
         try {
 
-            const user = await getCurrentUser();
-
-            currentUser = user;
+            currentUser = await getCurrentUser();
 
             renderCart();
+
+            console.log(
+                "YOHAKU Cart Initialized:",
+                currentUser ? "Member logged in" : "Guest"
+            );
 
         } catch (error) {
 
@@ -766,6 +938,8 @@
 
     }
 
+
     initializeCart();
+
 
 })();
