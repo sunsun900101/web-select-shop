@@ -122,7 +122,7 @@ test('empty carts, invalid receipt fields and failed storage cannot show demo co
 });
 test('demo completion cannot remove a cloud cart',async()=>{
     let writes=0;
-    const product={id:'fragrance-01',name:'Fragrance',price:3880,image:'images/select-product-img-1.png'};
+    const product={id:'fragrance-01',name:'Fragrance',price:3880,image:'images/select-product-img-1.webp'};
     const {w,emit,close}=await setup('checkout.html',true,{
         from:table=>({select(){return this;},eq(){return this;},order:async()=>({data:table==='cart_items'?[{quantity:1,products:product}]:[]})}),
         rpc:()=>{writes++;throw new Error('No cloud write expected');}
@@ -155,7 +155,7 @@ test('late remote response from A cannot populate B or signed-out DOM',async()=>
     await emit(userA); assert.equal(requests.length,2);
     await emit(userB); assert.equal(requests.length,4);
     requests[2]({data:[]});requests[3]({data:[]});
-    const stale={data:[{quantity:1,products:{id:'fragrance-01',name:'A private cart',price:3880,image:'images/select-product-img-1.png'}}]};
+    const stale={data:[{quantity:1,products:{id:'fragrance-01',name:'A private cart',price:3880,image:'images/select-product-img-1.webp'}}]};
     requests[0](stale);requests[1](stale);
     await new Promise(r=>setTimeout(r,5));
     assert.equal(w.yohakuCommerce.cart.length,0);
